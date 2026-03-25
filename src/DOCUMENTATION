@@ -1,0 +1,135 @@
+1. System Overview
+
+The AES File Encryption Tool is a console-based application developed in Java. It enables users to:
+
+Encrypt files securely
+Decrypt encrypted files
+Generate encryption keys from user-provided passwords
+Protect file confidentiality using strong cryptographic techniques
+
+The system ensures that even if a file is accessed by unauthorized users, its contents remain unreadable without the correct password.
+
+2. System Architecture
+
+The system is composed of the following main components:
+
+2.1 User Interface Module
+
+A simple menu-driven interface allows users to:
+
+Select encryption or decryption
+Input file paths
+Enter a password
+2.2 Key Generation Module
+
+This module converts a user password into a cryptographic key using SHA-256. The password is hashed and truncated to produce a 128-bit AES key.
+
+2.3 Encryption Module
+
+Handles file encryption using AES in CBC mode:
+
+Reads file data
+Applies encryption
+Writes encrypted output
+2.4 Decryption Module
+
+Performs the reverse process:
+
+Reads encrypted file
+Extracts IV
+Decrypts data using the same key
+2.5 File Handling Module
+
+Manages reading and writing files in chunks for efficiency and scalability.
+
+3. Encryption Process
+
+The encryption process involves several steps:
+
+Step 1: Password Input
+
+The user provides a password, which is used to generate the encryption key.
+
+Step 2: Key Generation
+
+The password is hashed using SHA-256:
+
+Produces a 256-bit hash
+First 128 bits are used as the AES key
+Step 3: Initialization Vector (IV)
+
+A random 16-byte IV is generated using a secure random number generator. The IV ensures that identical plaintexts produce different ciphertexts.
+
+Step 4: AES Encryption
+
+The system uses AES in CBC (Cipher Block Chaining) mode:
+
+Data is divided into blocks
+Each block is encrypted sequentially
+Previous ciphertext block influences the next
+Step 5: File Output
+
+The encrypted file is saved with:
+
+IV at the beginning
+Followed by encrypted data
+4. Decryption Process
+
+The decryption process reverses encryption:
+
+Step 1: Password Input
+
+User enters the same password used during encryption.
+
+Step 2: Key Regeneration
+
+The password is hashed again to regenerate the same AES key.
+
+Step 3: IV Extraction
+
+The first 16 bytes of the encrypted file are read as the IV.
+
+Step 4: AES Decryption
+
+The encrypted data is decrypted using:
+
+The generated key
+The extracted IV
+Step 5: Output File
+
+The original file content is restored and saved.
+
+5. Security Features
+
+The system incorporates several important security mechanisms:
+
+5.1 AES Encryption
+
+Uses Advanced Encryption Standard, which is widely trusted and used globally.
+
+5.2 Password-Based Key Generation
+
+User passwords are not used directly but transformed into secure keys using hashing.
+
+5.3 SHA-256 Hashing
+
+The SHA-256 ensures that the password is converted into a fixed-length secure value.
+
+5.4 Random Initialization Vector
+
+Each encryption uses a new IV, preventing pattern detection and improving security.
+
+5.5 Data Confidentiality
+
+Encrypted files cannot be understood without the correct password.
+
+6. Error Handling
+
+The system includes basic error handling mechanisms:
+
+Invalid file path → displays error message
+Wrong password → decryption fails safely
+Corrupted file → handled without crashing
+Invalid menu input → prompts user again
+
+These features improve system reliability and user experience.
